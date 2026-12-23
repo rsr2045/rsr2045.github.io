@@ -1,0 +1,57 @@
+@font-face { font-family: 'Righteous'; src: url(../vendor/fonts/righteous.woff2); font-display: swap; }
+@font-face { font-family: 'VT323'; src: url(../vendor/fonts/vt323.woff2); font-display: swap; size-adjust: 122%; }
+@font-face { font-family: 'Rye'; src: url(../vendor/fonts/rye.woff2); font-display: swap; }
+@font-face { font-family: 'Alegreya'; src: url(../vendor/fonts/alegreya.woff2); font-display: swap; }
+@font-face { font-family: 'Chakra Petch'; src: url(../vendor/fonts/chakra-petch.woff2); font-display: swap; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { font-family: var(--font), system-ui, sans-serif; color: var(--fg); }
+#map { position: fixed; inset: 0; }
+button, input { font: inherit; color: inherit; }
+button { min-height: 48px; min-width: 48px; border: 2px solid color-mix(in srgb, var(--fg) 25%, transparent); border-radius: var(--radius); background: var(--bg); cursor: pointer; }
+button[aria-pressed=true], button.primary, #search button { background: var(--accent); color: var(--onAccent); border-color: var(--accent); }
+.panel { background: var(--bg); border: 2px solid color-mix(in srgb, var(--fg) 25%, transparent); border-radius: var(--radius); box-shadow: 0 3px 10px #0006; }
+
+header { position: fixed; z-index: 3; top: calc(env(safe-area-inset-top) + 8px); left: 8px; right: 8px; max-width: 460px; display: grid; gap: 6px; }
+#search { display: flex; gap: 6px; }
+#q { flex: 1; min-width: 0; min-height: 50px; padding: 0 14px; font-size: 18px; background: var(--bg); border: 2px solid var(--accent); border-radius: var(--radius); }
+#q::placeholder { color: var(--muted); }
+#search button { padding: 0 14px; }
+.navigating #search, .navigating #results { display: none; }
+#results { max-height: 45vh; overflow: auto; padding: 4px; }
+#results button { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #8884; padding: 8px; }
+small { display: block; color: var(--muted); font-size: 13px; }
+#maneuver { display: flex; gap: 14px; align-items: center; padding: 10px 14px; }
+#arrow { font: bold 44px/1 system-ui; color: var(--accent); }
+#dist { display: block; font: 30px/1.1 var(--titleFont), sans-serif; }
+#street { font-size: 18px; }
+#toast { padding: 10px 14px; }
+
+#tools { position: fixed; z-index: 2; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 108px); display: grid; gap: 6px; }
+#tools button { width: 52px; font-size: 13px; padding: 0; }
+#themes { position: fixed; z-index: 4; right: 68px; bottom: calc(env(safe-area-inset-bottom) + 108px); padding: 6px; display: grid; gap: 4px; }
+#themes button { text-align: left; padding: 0 14px; border-left: 10px solid var(--swatch); }
+
+footer { position: fixed; z-index: 1; left: 8px; right: 8px; bottom: calc(env(safe-area-inset-bottom) + 28px); max-width: 460px; display: grid; gap: 6px; pointer-events: none; }
+footer .row { display: flex; justify-content: space-between; align-items: end; padding-right: 62px; }
+#speedo, #recenter, #trip { pointer-events: auto; }
+#speedo { width: 76px; height: 76px; display: grid; place-content: center; text-align: center; }
+#speed { font: 32px/1 var(--titleFont), sans-serif; }
+#recenter { padding: 0 18px; }
+#trip { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; }
+#trip > div { flex: 1; min-width: 0; }
+#tripInfo { font-size: 18px; }
+#tripName { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#go { padding: 0 20px; }
+
+.maplibregl-ctrl-top-right { top: calc(env(safe-area-inset-top) + 76px); }
+.maplibregl-popup-content { padding: 0; background: none; box-shadow: none; }
+.here { padding: 0 16px; background: var(--accent); color: var(--onAccent); }
+@media (max-width: 600px) { .maplibregl-ctrl-group { display: none; } }
+@media (orientation: landscape) and (max-height: 500px) {
+  header, footer { max-width: 340px; }
+  #tools { grid-auto-flow: column; bottom: calc(env(safe-area-inset-bottom) + 34px); }
+  #themes { bottom: 92px; right: 8px; }
+}

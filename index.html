@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1b2e">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Rumo</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <header>
+    <form id="search" role="search">
+      <input id="q" type="search" placeholder="Para onde?" autocomplete="off" enterkeyhint="search" aria-label="Destino">
+      <button>Buscar</button>
+    </form>
+    <div id="results" class="panel" hidden></div>
+    <div id="maneuver" class="panel" hidden>
+      <span id="arrow"></span>
+      <div><strong id="dist"></strong><span id="street"></span></div>
+    </div>
+    <div id="toast" class="panel" role="status" hidden></div>
+  </header>
+
+  <nav id="tools">
+    <button id="themeBtn">SKIN</button>
+    <button id="view3d" aria-label="Alternar 2D e 3D">2D</button>
+    <button id="north" aria-pressed="false" aria-label="Manter o norte para cima">N↑</button>
+    <button id="voice" aria-label="Voz">VOZ</button>
+    <button id="sim" aria-pressed="false">TESTE</button>
+  </nav>
+  <div id="themes" class="panel" hidden></div>
+
+  <footer>
+    <div class="row">
+      <div id="speedo" class="panel"><strong id="speed">0</strong><small>km/h</small></div>
+      <button id="recenter" class="primary" hidden>Centralizar</button>
+    </div>
+    <div id="trip" class="panel" hidden>
+      <div><strong id="tripInfo"></strong><small id="tripName"></small></div>
+      <button id="go" class="primary">Iniciar</button>
+      <button id="stop" aria-label="Encerrar rota">✕</button>
+    </div>
+  </footer>
+
+  <script src="vendor/maplibre-gl.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
