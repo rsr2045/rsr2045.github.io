@@ -28,3 +28,5 @@
 - A tela precisa ficar ligada e o app aberto (o app tenta impedir o bloqueio).
 - Precisa de internet.
 - Alturas e endereços dependem do que está cadastrado no OpenStreetMap.
+Atualiza skins do app
+Co-Authored-By: Claude <noreply@anthropic.com>
