@@ -1,18 +1,4 @@
-# Rumo: navegação GPS com skins
 
-## Rodar no computador
-Na pasta do projeto:
-
-    python -m http.server 8000      (no Windows também: py -m http.server 8000)
-
-Abra http://localhost:8000. Não abra o index.html com duplo clique: não funciona.
-No computador, use o botão TESTE para simular o carro andando depois de iniciar uma rota.
-
-## Usar no celular (obrigatório ter HTTPS)
-O navegador só libera o GPS em HTTPS. Abrir o IP do seu PC (http://192.168...) não serve.
-Publique a pasta inteira, de graça, em um destes:
-- Netlify Drop (app.netlify.com/drop): arraste a pasta. Crie a conta para o link não expirar.
-- GitHub Pages: envie os arquivos para um repositório e ative Pages nas configurações.
 
 Depois abra o link no celular e use "Adicionar à tela inicial".
 
