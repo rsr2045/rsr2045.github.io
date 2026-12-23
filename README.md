@@ -30,4 +30,4 @@
 - Alturas e endereços dependem do que está cadastrado no OpenStreetMap.
 
 Atualiza skins do app
-
+Co-Authored-By: Claude <noreply@anthropic.com>
