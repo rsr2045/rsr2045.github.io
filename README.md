@@ -31,4 +31,3 @@
 
 Atualiza skins do app
 
-Co-Authored-By: Claude <noreply@anthropic.com>
