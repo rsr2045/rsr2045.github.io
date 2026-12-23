@@ -1,7 +1,4 @@
 
-
-Depois abra o link no celular e use "Adicionar à tela inicial".
-
 ## Estrutura
     index.html              tela
     config.json             endereços dos serviços e posição inicial
